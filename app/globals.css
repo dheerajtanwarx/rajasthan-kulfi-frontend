@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─────────────────────────────────────────────────────────
+   Design tokens — Rajasthan Kulfi Bhandar
+   Warm dairy palette · saffron / cream / caramel / pistachio / rose
+   ───────────────────────────────────────────────────────── */
+@theme {
+  --font-display: var(--font-cormorant), "Cormorant Garamond", serif;
+  --font-script: var(--font-dancing), "Dancing Script", cursive;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius: 1rem;
+
+  --color-background: oklch(0.97 0.025 75);
+  --color-foreground: oklch(0.22 0.05 40);
+  --color-card: oklch(0.98 0.02 80);
+  --color-card-foreground: oklch(0.22 0.05 40);
+  --color-primary: oklch(0.42 0.12 45);
+  --color-primary-foreground: oklch(0.98 0.02 80);
+  --color-secondary: oklch(0.93 0.04 75);
+  --color-secondary-foreground: oklch(0.3 0.08 40);
+  --color-muted: oklch(0.94 0.03 75);
+  --color-muted-foreground: oklch(0.5 0.05 50);
+  --color-accent: oklch(0.75 0.15 65);
+  --color-accent-foreground: oklch(0.22 0.05 40);
+  --color-destructive: oklch(0.55 0.22 25);
+  --color-destructive-foreground: oklch(0.98 0.02 80);
+  --color-border: oklch(0.88 0.03 70);
+  --color-input: oklch(0.9 0.03 70);
+  --color-ring: oklch(0.75 0.15 65);
+
+  --color-saffron: oklch(0.75 0.17 60);
+  --color-cream: oklch(0.96 0.03 85);
+  --color-caramel: oklch(0.5 0.13 50);
+  --color-pistachio: oklch(0.72 0.13 130);
+  --color-rose: oklch(0.7 0.15 20);
+  --color-whatsapp: oklch(0.68 0.16 155);
+
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+}
+
+/* Gradients & shadows as plain CSS custom properties */
+:root {
+  --gradient-hero: radial-gradient(
+    ellipse at 30% 20%,
+    oklch(0.98 0.03 85) 0%,
+    oklch(0.94 0.05 75) 45%,
+    oklch(0.88 0.07 70) 100%
+  );
+  --gradient-cream: linear-gradient(135deg, oklch(0.97 0.03 80), oklch(0.92 0.06 75));
+  --gradient-gold: linear-gradient(135deg, oklch(0.8 0.17 70), oklch(0.65 0.18 55));
+  --shadow-soft: 0 20px 60px -20px oklch(0.4 0.1 40 / 0.3);
+  --shadow-glow: 0 0 80px oklch(0.75 0.17 60 / 0.35);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: oklch(0.75 0.17 60 / 0.3);
+  }
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-secondary); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+    border-radius: 999px;
+    border: 2px solid var(--color-secondary);
+  }
+}
+
+/* ── Utilities ─────────────────────────────────────────── */
+@utility text-gradient-gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-gradient-gold {
+  background-image: var(--gradient-gold);
+}
+@utility bg-hero-gradient {
+  background: var(--gradient-hero);
+}
+@utility bg-cream-gradient {
+  background: var(--gradient-cream);
+}
+@utility shadow-creamy {
+  box-shadow: var(--shadow-soft);
+}
+@utility shadow-saffron-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+/* ── Keyframes ─────────────────────────────────────────── */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+@keyframes float-medium {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(-8deg); }
+}
+@keyframes swirl {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+@utility animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+@utility animate-float-medium { animation: float-medium 4.5s ease-in-out infinite; }
+@utility animate-swirl-slow { animation: swirl 40s linear infinite; }
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-muted) 0px,
+    var(--color-secondary) 200px,
+    var(--color-muted) 400px
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
